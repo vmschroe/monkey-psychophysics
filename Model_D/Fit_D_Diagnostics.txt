@@ -1,0 +1,6 @@
+Model D, real data: 12937 trials, 42 sessions, seed 20261219
+4 chains x (1000 tune + 5000 draws), target_accept 0.95, 7.8 min
+divergences 0, max tree depth 5
+all 804 variables: max r_hat 1.0009 (beta_vec[b1, right, 04-03])
+min bulk ESS 4298 (z_sig_b1[right]), min tail ESS 5572 (z_sig_b1[right])
+E-BFMI by chain: [0.67 0.67 0.69 0.66]

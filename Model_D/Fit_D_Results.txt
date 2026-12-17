@@ -1,0 +1,41 @@
+Model D, real data: 12937 trials, 42 sessions, seed 20261219
+4 chains x (1000 tune + 5000 draws), target_accept 0.95, 7.8 min
+divergences 0, max tree depth 5
+all 804 variables: max r_hat 1.0009 (beta_vec[b1, right, 04-03])
+min bulk ESS 4298 (z_sig_b1[right]), min tail ESS 5572 (z_sig_b1[right])
+E-BFMI by chain: [0.67 0.67 0.69 0.66]
+
+Estimates (95% HDIs; a PSE shift is bimanual - unimanual)
+                                            quantity  hand   mean    sd  hdi_lo  hdi_hi  P(>0)
+                                                 mu0  left -1.342 0.132  -1.603  -1.082  0.000
+                              typical slope exp(mu1)  left  4.474 0.221   4.048   4.914  1.000
+                                                sig0  left  0.624 0.105   0.431   0.840  1.000
+                                          sig1 (log)  left  0.201 0.047   0.105   0.291  1.000
+                                                  b2  left  0.866 0.150   0.571   1.153  1.000
+                                                  b3  left -0.025 0.236  -0.486   0.439  0.453
+                                 logit shift at 6 um  left  0.330 0.187  -0.032   0.698  0.964
+ PSE shift at 6 um, typical slope, lapses aside (um)  left -1.082 0.614  -2.299   0.099  0.036
+                                logit shift at 32 um  left  1.869 0.179   1.527   2.221  1.000
+PSE shift at 32 um, typical slope, lapses aside (um)  left -6.119 0.590  -7.302  -4.992  0.000
+                                           gam_h uni  left  0.002 0.001   0.000   0.004  1.000
+                                            gam_h bi  left  0.035 0.008   0.021   0.051  1.000
+                                           gam_l uni  left  0.006 0.004   0.000   0.013  1.000
+                                            gam_l bi  left  0.015 0.005   0.005   0.025  1.000
+                                                 mu0 right -1.007 0.167  -1.340  -0.687  0.000
+                              typical slope exp(mu1) right  4.404 0.179   4.045   4.741  1.000
+                                                sig0 right  0.937 0.126   0.704   1.191  1.000
+                                          sig1 (log) right  0.087 0.046   0.000   0.165  1.000
+                                                  b2 right  0.553 0.163   0.234   0.873  1.000
+                                                  b3 right  0.926 0.259   0.394   1.407  1.000
+                                 logit shift at 6 um right  1.153 0.204   0.760   1.557  1.000
+ PSE shift at 6 um, typical slope, lapses aside (um) right -3.834 0.683  -5.142  -2.457  0.000
+                                logit shift at 32 um right  2.136 0.184   1.785   2.507  1.000
+PSE shift at 32 um, typical slope, lapses aside (um) right -7.099 0.577  -8.234  -5.992  0.000
+                                           gam_h uni right  0.003 0.002   0.000   0.006  1.000
+                                            gam_h bi right  0.042 0.009   0.025   0.059  1.000
+                                           gam_l uni right  0.007 0.004   0.000   0.014  1.000
+                                            gam_l bi right  0.012 0.004   0.005   0.020  1.000
+posterior correlation of b2 and b3, left: -0.85
+posterior correlation of b2 and b3, right: -0.87
+
+LOO: elpd -3187.0, se 64.0, p_loo 111.1, Pareto k > 0.7: 0 trials

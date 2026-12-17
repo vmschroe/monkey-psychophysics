@@ -1,0 +1,81 @@
+P(high) outside the 95% interval of replicated data: 0 of 32 hand x condition x stimulus cells
+
+Model D's session PSEs (um), averaged over the sessions at each distractor amplitude
+ hand distractor (um)  sessions  mean PSE uni  mean PSE bi
+ left               6         8         31.66        30.28
+ left              12         6         32.36        29.92
+ left           16-22         5         30.87        27.63
+ left              24         7         32.36        27.87
+ left           26-30         3         33.90        28.20
+ left              32        13         33.36        26.73
+right               6         8         29.78        25.67
+right              12         6         27.56        22.68
+right           16-22         5         30.62        24.97
+right              24         7         32.57        26.22
+right           26-30         3         33.47        26.69
+right              32        13         33.42        26.04
+left: scatter of the shift between sessions of similar amplitude: observed 2.57 um, replicated 95% 1.63 to 2.71 um
+right: scatter of the shift between sessions of similar amplitude: observed 2.10 um, replicated 95% 1.56 to 2.63 um
+
+Model-free shift (um) by distractor amplitude: observed against 95% of replicated datasets
+ hand distractor (um)  observed  rep_lo  rep_hi  inside
+ left               6      0.04   -3.81    0.24    True
+ left              12     -4.30   -4.72   -0.83    True
+ left           16-22     -2.00   -5.42   -1.32    True
+ left              24     -4.85   -6.43   -2.89    True
+ left           26-30     -5.47   -8.77   -3.12    True
+ left              32     -7.74   -8.22   -4.99    True
+right               6     -3.34   -6.36   -2.29    True
+right              12     -4.48   -6.91   -2.93    True
+right           16-22     -7.23   -7.79   -3.79    True
+right              24     -5.79   -8.47   -4.79    True
+right           26-30     -6.53   -9.62   -4.48    True
+right              32     -8.33   -9.11   -5.94    True
+
+Single-session cells (hand x condition x session x stimulus) inside their 95% interval: 1334 of 1344 (99.3%)
+
+Correlation over sessions of the model-free PSEs: observed against 95% of replicated datasets with new sessions
+           pair  observed  rep_lo  rep_hi  P(rep < obs)
+   uni-bi, left      0.13    0.13    0.72          0.03
+  uni-bi, right      0.58    0.50    0.86          0.09
+left-right, uni      0.47   -0.32    0.30          1.00
+ left-right, bi      0.26   -0.14    0.48          0.66
+
+Typical session (lapses included in the PSE), and differences
+                           quantity         hand    mean  hdi_lo  hdi_hi  P(>0)
+                       PSE uni (um)         left 32.4196 31.5943 33.2494 1.0000
+                PSE bi at 6 um (um)         left 31.1674 29.8887 32.4324 1.0000
+             PSE shift at 6 um (um)         left -1.2523 -2.4002 -0.0433 0.0178
+               PSE bi at 12 um (um)         left 30.0050 28.9858 31.0113 1.0000
+            PSE shift at 12 um (um)         left -2.4147 -3.3783 -1.5429 0.0000
+               PSE bi at 24 um (um)         left 27.6802 26.7833 28.5307 1.0000
+            PSE shift at 24 um (um)         left -4.7395 -5.5606 -3.9051 0.0000
+               PSE bi at 32 um (um)         left 26.1303 24.9942 27.2569 1.0000
+            PSE shift at 32 um (um)         left -6.2893 -7.3807 -5.1450 0.0000
+                       JND uni (um)         left  3.6336  3.2925  3.9843 1.0000
+                        JND bi (um)         left  3.8392  3.4915  4.1938 1.0000
+                     gam_h bi - uni         left  0.0338  0.0191  0.0496 1.0000
+                     gam_l bi - uni         left  0.0089 -0.0025  0.0217 0.9356
+                       PSE uni (um)        right 31.3731 30.3369 32.4735 1.0000
+                PSE bi at 6 um (um)        right 27.2976 25.7507 28.7847 1.0000
+             PSE shift at 6 um (um)        right -4.0755 -5.3765 -2.7569 0.0000
+               PSE bi at 12 um (um)        right 26.5441 25.2853 27.7911 1.0000
+            PSE shift at 12 um (um)        right -4.8290 -5.8396 -3.8559 0.0000
+               PSE bi at 24 um (um)        right 25.0370 23.9289 26.1760 1.0000
+            PSE shift at 24 um (um)        right -6.3361 -7.1248 -5.5510 0.0000
+               PSE bi at 32 um (um)        right 24.0322 22.6475 25.3711 1.0000
+            PSE shift at 32 um (um)        right -7.3409 -8.4157 -6.2292 0.0000
+                       JND uni (um)        right  3.6977  3.4137  3.9805 1.0000
+                        JND bi (um)        right  3.9223  3.6267  4.2004 1.0000
+                     gam_h bi - uni        right  0.0397  0.0226  0.0564 1.0000
+                     gam_l bi - uni        right  0.0051 -0.0060  0.0152 0.8401
+                                 b2 right - left -0.3126 -0.7553  0.1164 0.0777
+                                 b3 right - left  0.9511  0.2479  1.6257 0.9970
+PSE shift, mean of 42 sessions (um)         left -4.2065 -4.9542 -3.4547 0.0000
+PSE shift, mean of 42 sessions (um)        right -5.9722 -6.6941 -5.2227 0.0000
+sessions with a shift HDI below 0: left 42 of 42, right 42 of 42
+
+Regression over sessions of b0 on the distractor shift delta (logit); a reward-maximizing threshold predicts -0.5
+ hand  slope of b0 on delta  hdi_lo  hdi_hi  P(<0)  mean b0  mean -delta/2
+ left                -0.332  -0.524  -0.144  0.999   -1.353         -0.608
+right                -1.669  -2.566  -0.962  1.000   -1.029         -0.859

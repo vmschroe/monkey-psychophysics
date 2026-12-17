@@ -1,0 +1,373 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\invlogit}{\operatorname{logit}^{-1}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\graphicspath{{Plots_D/Fit_Plots_D/}{Plots_D/Compare_Plots_D/}}
+
+\title{Model D Fit to the Real Data}
+\author{Vera Schroeder}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Summary}
+
+Model D was fit to all 12{,}937 trials of the Sirius data (42 sessions). It revises
+Model C in the two ways the Model C report recommended: lapse rates differ between
+unimanual and bimanual trials, and the distractor can shift the curve by its presence
+as well as by its amplitude.
+
+\begin{itemize}
+  \item \textbf{The distractor lowers the PSE, and more so at higher amplitudes.} For a
+        typical session the bimanual PSE lies 1.3 (left) and 4.1 (right) $\mu m$ below
+        the unimanual one with a 6 $\mu m$ distractor, and 6.3 and 7.3 $\mu m$ below
+        with 32 $\mu m$.
+  \item \textbf{The hands differ at weak distractors.} The right hand shows an effect of
+        presence on top of amplitude, $\beta_3 = 0.93$ [0.39, 1.41]. The left hand does
+        not, $\beta_3 = -0.03$ [$-0.49$, 0.44]; its shift is consistent with being
+        proportional to amplitude.
+  \item \textbf{The distractor raises the upper lapse rate} $\gamma_h$ from 0.2--0.3\% to
+        3.5--4.2\%.
+  \item \textbf{Model D fits better than Model C and about as well as Model B.} Its
+        $\text{elpd}_\text{loo}$ is 30.1 (SE 10.0) above Model C's and 7.0 (SE 10.0)
+        below Model B's, with 111 effective parameters against Model B's 179. The places
+        where Model C misfit are now reproduced.
+  \item \textbf{One misfit is clear.} On unimanual trials the two hands' PSEs rise and
+        fall together from session to session, and Model D treats the hands as
+        independent.
+\end{itemize}
+
+\textbf{These results are provisional.} The calibration of Model D on simulated data,
+which is meant to come before the real-data fit, was still running when this report was
+written, as was the model recovery study (Section~\ref{sec:pending}). Distractor
+amplitude also rose with session order, so its effects cannot be fully separated from
+changes over time (Section~\ref{sec:limits}).
+
+The numbers and figures come from \code{Main\_Analysis\_D.py} (fit),
+\code{Fit\_Plots\_D.py} (checks, estimates and figures) and \code{Compare\_D.py}
+(Section~\ref{sec:compare}). Intervals on parameters are 95\% highest density intervals
+(HDIs). PSE and JND are in micrometers of stimulus amplitude, as in the earlier reports.
+
+\section{Model and Fit}
+
+For hand $j$, session $s$ and condition $c$ (unimanual or bimanual),
+\[
+  \psi = \gamma_{h,jc} + (1 - \gamma_{h,jc} - \gamma_{l,jc})\,
+  \invlogit\big(\beta_{0,js} + \beta_{1,js}\, x + \beta_{2,j}\, d_s\,\delta + \beta_{3,j}\,\delta\big),
+\]
+where $x$ is the standardized stimulus amplitude, $d_s$ the session's distractor
+amplitude divided by 14.63, and $\delta$ is 1 on bimanual and 0 on unimanual trials.
+
+\begin{table}[H]
+\centering
+\caption{Parameters of Model D and their priors, each set separately per hand.}
+\label{tab:priors}
+\begin{tabular}{lll}
+\toprule
+parameter & varies by & prior \\
+\midrule
+$\beta_0$ (intercept) & session & $\mathcal{N}(\mu_0, \sigma_0)$, \ $\mu_0 \sim \mathcal{N}(0, 1)$, \ $\sigma_0 \sim \text{HalfNormal}(0.6)$ \\
+$\log \beta_1$ (slope) & session & $\mathcal{N}(\mu_1, \sigma_1)$, \ $\mu_1 \sim \mathcal{N}(\log 4, 0.5)$, \ $\sigma_1 \sim \text{HalfNormal}(0.3)$ \\
+$\beta_2$ (distractor amplitude) & -- & $\mathcal{N}(0, 0.75)$ \\
+$\beta_3$ (distractor presence) & -- & $\mathcal{N}(0, 1.5)$ \\
+$4\gamma_h,\ 4\gamma_l$ (lapses) & condition & $\text{LogitNormal}(-2.5, 1.5)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The slope is shared by the two conditions, so the distractor can move the curve and change
+its asymptotes but not its steepness. A session's shift on the logit scale,
+$\beta_2 d_s + \beta_3$, depends only on its distractor amplitude. The PSE shift in $\mu m$ also
+depends on the session's slope: it is larger in sessions with a shallower curve.
+
+The priors were chosen from the design and the meaning of the parameters, before this fit
+(\code{Model\_D\_Spec.txt}).
+
+\subsection{Sampling diagnostics}
+
+The fit used NUTS with 4 chains of 1000 tuning and 5000 kept draws and a target acceptance
+rate of 0.95, and took 8 minutes. There were no divergences and the tree depth never
+exceeded 5. All 804 variables have $\hat{R} \le 1.001$, bulk ESS $\ge 4{,}298$ and tail ESS
+$\ge 5{,}572$. The chains overlap closely (Figure~\ref{fig:trace}, Appendix).
+
+\section{Does the Model Fit?}
+\label{sec:check}
+
+Each check compares the data with 2{,}000 datasets replicated from the posterior.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fit_curves.png}
+\caption{Observed proportion of ``high'' responses, pooled over sessions (dots), against
+Model D (lines: mean; bands: 95\% of replicated datasets). The dotted line is the trained
+threshold of 28 $\mu m$.}
+\label{fig:curves}
+\end{figure}
+
+\paragraph{Curves.} All 32 hand $\times$ condition $\times$ amplitude proportions lie
+inside their 95\% intervals (Figure~\ref{fig:curves}). Under Model C, 6 of the 32 lay
+outside, all at weak stimuli. Within single sessions, 1{,}334 of 1{,}344 cells (99.3\%) lie
+inside theirs.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fit_shift_check.png}
+\caption{PSE shift by distractor amplitude, computed directly from the response
+proportions (Spearman--K\"arber estimate, no model): observed mean over the sessions (dots)
+against 95\% of replicated datasets (bars).}
+\label{fig:shiftcheck}
+\end{figure}
+
+\paragraph{Distractor shift.} The observed shift lies inside the predicted range at every
+amplitude and for both hands (Figure~\ref{fig:shiftcheck}). This includes the right hand at
+6 $\mu m$, where Model C predicted too small an effect. The left hand at 6 $\mu m$ sits at
+the edge of its range: the observed shift there is about 0.
+
+\paragraph{Scatter of the shift.} Model D lets the shift depend on amplitude only, not on the
+session. Among sessions of similar amplitude, the observed shifts have a standard deviation
+of 2.57 $\mu m$ (left) and 2.10 $\mu m$ (right), against replicated ranges of 1.63--2.71 and
+1.56--2.63. The data do not call for extra session-to-session variation in the shift, although
+the left hand is near the top of its range.
+
+\paragraph{Sessions moving together.} Model D builds in a link between the conditions of one
+hand, which share $\beta_0$ and $\beta_1$, but none between the hands.
+Table~\ref{tab:corr} tests this with replicated datasets in which the sessions themselves are
+new draws. On unimanual trials the hands' PSEs correlate at 0.47, well above the range
+Model D produces. This suggests that something that changes from day to day affects both hands,
+which Model D leaves out. On bimanual trials there is no such excess. The left hand's two conditions are,
+if anything, slightly less correlated than the model expects.
+
+\begin{table}[H]
+\centering
+\caption{Correlation over the 42 sessions between model-free PSEs. $P$: share of replicated
+datasets with a lower correlation than observed.}
+\label{tab:corr}
+\begin{tabular}{lccc}
+\toprule
+pair & observed & 95\% of replicated datasets & $P$ \\
+\midrule
+unimanual and bimanual, left hand & 0.13 & [0.13, 0.72] & 0.03 \\
+unimanual and bimanual, right hand & 0.58 & [0.50, 0.86] & 0.09 \\
+left and right hand, unimanual & \textbf{0.47} & [$-0.32$, 0.30] & 1.00 \\
+left and right hand, bimanual & 0.26 & [$-0.14$, 0.48] & 0.66 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}
+
+\begin{table}[H]
+\centering
+\caption{Hand-level estimates: posterior mean [95\% HDI].}
+\label{tab:est}
+\begin{tabular}{lcc}
+\toprule
+ & left & right \\
+\midrule
+$\beta_2$ (amplitude) & 0.87 [0.57, 1.15] & 0.55 [0.23, 0.87] \\
+$\beta_3$ (presence) & $-0.03$ [$-0.49$, 0.44] & 0.93 [0.39, 1.41] \\
+$\mu_0$ & $-1.34$ [$-1.60$, $-1.08$] & $-1.01$ [$-1.34$, $-0.69$] \\
+$\sigma_0$ & 0.62 [0.43, 0.84] & 0.94 [0.70, 1.19] \\
+typical slope, $\exp(\mu_1)$ & 4.47 [4.05, 4.91] & 4.40 [4.05, 4.74] \\
+$\sigma_1$ (log scale) & 0.20 [0.11, 0.29] & 0.09 [0.00, 0.17] \\
+$\gamma_h$, unimanual & 0.002 [0.000, 0.004] & 0.003 [0.000, 0.006] \\
+$\gamma_h$, bimanual & 0.035 [0.021, 0.051] & 0.042 [0.025, 0.059] \\
+$\gamma_l$, unimanual & 0.006 [0.000, 0.013] & 0.007 [0.000, 0.014] \\
+$\gamma_l$, bimanual & 0.015 [0.005, 0.025] & 0.012 [0.005, 0.020] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The distractor shifts the PSE}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fit_shift.png}
+\caption{PSE shift (bimanual $-$ unimanual) against distractor amplitude. Red: a typical
+session. Blue: every session (sessions sharing an amplitude are spread slightly).}
+\label{fig:shift}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{A typical session: PSE and PSE shift in $\mu m$, posterior mean [95\% HDI].}
+\label{tab:shift}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{left} & \multicolumn{2}{c}{right} \\
+ & PSE & shift & PSE & shift \\
+\midrule
+unimanual & 32.4 [31.6, 33.2] & & 31.4 [30.3, 32.5] & \\
+bimanual, 6 $\mu m$  & 31.2 [29.9, 32.4] & $-1.3$ [$-2.4$, $-0.0$] & 27.3 [25.8, 28.8] & $-4.1$ [$-5.4$, $-2.8$] \\
+bimanual, 12 $\mu m$ & 30.0 [29.0, 31.0] & $-2.4$ [$-3.4$, $-1.5$] & 26.5 [25.3, 27.8] & $-4.8$ [$-5.8$, $-3.9$] \\
+bimanual, 24 $\mu m$ & 27.7 [26.8, 28.5] & $-4.7$ [$-5.6$, $-3.9$] & 25.0 [23.9, 26.2] & $-6.3$ [$-7.1$, $-5.6$] \\
+bimanual, 32 $\mu m$ & 26.1 [25.0, 27.3] & $-6.3$ [$-7.4$, $-5.1$] & 24.0 [22.6, 25.4] & $-7.3$ [$-8.4$, $-6.2$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both hands judge stimuli as stronger when a distractor is present, and the effect grows with
+its amplitude (Figure~\ref{fig:shift}, Table~\ref{tab:shift}). Averaged over the 42 sessions
+the shift is $-4.2$ [$-5.0$, $-3.5$] $\mu m$ for the left hand and $-6.0$ [$-6.7$, $-5.2$] for
+the right.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{fit_b2_b3.png}
+\caption{Joint posterior of $\beta_3$ and $\beta_2$ (50, 80 and 95\% regions).}
+\label{fig:b2b3}
+\end{figure}
+
+The hands differ in how the shift begins. The presence term is larger for the right hand by
+0.95 [0.25, 1.63]. The amplitude term does not clearly differ (right $-$ left $= -0.31$
+[$-0.76$, 0.12]). The two terms trade off against each other within a hand (correlation
+$-0.85$ left, $-0.87$ right, Figure~\ref{fig:b2b3}), so they should be read together. Also,
+$\beta_3$ is an extrapolation to zero amplitude: the weakest distractor was 6 $\mu m$, and a
+response that rises steeply and then levels off could give the same result without a separate
+effect of presence.
+
+\subsection{The distractor raises the upper lapse rate}
+
+On unimanual trials almost no weak stimulus is called ``high'' ($\gamma_h \le 0.003$). On
+bimanual trials about 1 in 25 is, whatever the stimulus. The increase is 0.034 [0.019, 0.050]
+(left) and 0.040 [0.023, 0.056] (right). The evidence for an increase in $\gamma_l$ is weak:
+0.009 [$-0.003$, 0.022] and 0.005 [$-0.006$, 0.015].
+
+The JND of a typical session is 3.6 $\mu m$ (left) and 3.7 $\mu m$ (right) on unimanual
+trials, and 3.8 and 3.9 $\mu m$ on bimanual ones. This small difference comes from the lapse
+rates alone, since Model D gives both conditions the same slope.
+
+\subsection{Do the curves move apart around the category boundary?}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fit_pse.png}
+\caption{Unimanual (blue) and bimanual (red) PSE of every session against its distractor
+amplitude: posterior mean and 95\% HDI. The dashed line is the category boundary.}
+\label{fig:pse}
+\end{figure}
+
+With strong distractors the two PSEs lie on opposite sides of 28 $\mu m$
+(Figure~\ref{fig:pse}). In the 13 sessions at 32 $\mu m$ the average unimanual PSE is
+33.4 $\mu m$ for both hands, and the bimanual one 26.7 (left) and 26.0 (right). With weak
+distractors this is less consistent: at 6 $\mu m$ the left hand's bimanual PSE is still above
+28 (30.3).
+
+One explanation is that the monkey uses a single decision threshold for both trial types and
+sets it to earn the most reward. That threshold lies about halfway between the two conditions, which
+predicts $\beta_0 = -\tfrac12(\beta_2 d_s + \beta_3)$: each time the distractor shift grows by
+1, $\beta_0$ should fall by 0.5. Model D does not assume this. Across sessions, the estimated
+change is $-0.33$ [$-0.52$, $-0.14$] for the left hand and $-1.67$ [$-2.57$, $-0.96$] for the
+right. Both have the predicted sign. The left hand is compatible with $-0.5$; the right hand
+moves more than predicted. The shift is a fixed function of distractor amplitude for each
+hand, so this is also simply a trend of $\beta_0$ with amplitude, and it could equally reflect
+a change over time.
+
+\section{Comparison with Models A, B and C}
+\label{sec:compare}
+
+\begin{table}[H]
+\centering
+\caption{PSIS-LOO on the same trials, best model first. The difference is
+$\text{elpd}_\text{loo}(\text{D}) - \text{elpd}_\text{loo}(\text{other})$; positive values
+favor Model D.}
+\label{tab:loo}
+\begin{tabular}{lccccc}
+\toprule
+model & $\text{elpd}_\text{loo}$ & $p_\text{loo}$ & max Pareto $k$ & D $-$ other (SE) & $z$ \\
+\midrule
+B & $-3180.0$ & 178.7 & 0.46 & $-7.0$ (10.0) & $-0.7$ \\
+\textbf{D} & $\mathbf{-3187.0}$ & \textbf{111.1} & \textbf{0.36} & -- & -- \\
+C & $-3217.1$ & 138.7 & 0.33 & $+30.1$ (10.0) & 3.0 \\
+A & $-3344.0$ & 13.4 & 0.07 & $+157.1$ (18.4) & 8.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Model D predicts clearly better than Models A and C (Table~\ref{tab:loo},
+Figure~\ref{fig:loo}). Its difference from Model B is smaller than its standard error, so the
+data do not separate the two. Model D is the simpler one, and unlike Model B it describes how
+the shift depends on the distractor.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{elpd_diff.png}
+\caption{Difference in $\text{elpd}_\text{loo}$ between Model D and each earlier model
+($\pm 2$ SE), for all trials and by hand and condition. The horizontal scales differ.}
+\label{fig:loo}
+\end{figure}
+
+\paragraph{Where Model B does better.} Most of Model B's advantage comes from left-hand
+bimanual trials ($-11.2$, SE 6.7), and within those from a single stimulus, 12 $\mu m$
+($-9.8$). It traces to a few sessions. In 05-12 and 05-19 the monkey answered ``high'' to this
+weak stimulus on 5 and 4 of 10 trials; with 05-01 and 05-30 (3 of 10 each), four sessions hold
+15 of the 21 such responses, and the other 38 sessions only 6 in 360 trials. Model D uses one
+lapse rate for all sessions, so it cannot follow such days, while Model B's lapse rates vary
+by session.
+
+\section{Calibration and Model Recovery}
+\label{sec:pending}
+
+Two simulation studies were running when this report was written. Their results will be added
+here.
+
+\begin{itemize}
+  \item \textbf{Calibration} (\code{Calibration\_D.py}): Model D is fit to 200 datasets
+        simulated from its own prior, to check that its posteriors are unbiased and have the
+        right width. If this fails, the model has to be revised and every result above redone.
+  \item \textbf{Model recovery} (\code{Model\_Recov\_D.py}): 10 datasets from each of Models
+        A, B, C and D, each fit with all four models, to check that LOO picks the model that
+        generated the data. This matters most for Models B and D, which the real data do
+        not separate.
+\end{itemize}
+
+\section{Limitations}
+\label{sec:limits}
+
+\begin{itemize}
+  \item \textbf{Amplitude and time are confounded.} Distractor amplitude climbed with session
+        order (rank correlation 0.90), so $\beta_2$ and $\beta_3$ describe associations with
+        amplitude and may partly reflect training or adaptation. The shift within a session is
+        not affected if the trial types were interleaved. Model D has no time
+        term, by design.
+  \item \textbf{One animal.} All data come from one monkey.
+  \item \textbf{Shared slope.} Model D cannot show whether the distractor changes sensitivity.
+\end{itemize}
+
+\section{Conclusions}
+
+\begin{itemize}
+  \item Both revisions recommended in the Model C report are supported. Separate lapse rates
+        remove the misfit at weak stimuli, and the presence term is needed for the right hand.
+  \item A distractor on the other hand makes stimuli feel stronger, by about 1 to 7 $\mu m$
+        depending on its amplitude and the hand, and makes occasional ``high'' responses to
+        very weak stimuli more common.
+  \item Two features of the data remain for a later model: day-to-day changes shared by both
+        hands, and sessions with unusually many lapses.
+\end{itemize}
+
+\appendix
+\section{Trace Plots}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fit_trace.png}
+\caption{Trace plots of $\beta_2$, $\beta_3$ and the lapse rates (left: density per chain;
+right: draws). For $\beta_2$ and $\beta_3$, blue is the left hand and orange the right. For the
+lapse rates, blue and orange are the left hand's unimanual and bimanual rates, green and red
+the right hand's.}
+\label{fig:trace}
+\end{figure}
+
+\end{document}

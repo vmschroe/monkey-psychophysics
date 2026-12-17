@@ -54,11 +54,14 @@ and differ in how `eta` is built and how sessions are pooled.
 - **Model D: in development** (see `Model_D/Model_D_Spec.txt`).
   `eta = b0[s,j] + b1[s,j]*x_stim + b2[j]*x_dist + b3[j]*x_bi`: session-level
   intercept and slope, distractor terms per hand. Developed under Betancourt's
-  principled Bayesian workflow; no fit yet.
+  principled Bayesian workflow. First real-data fit in `Fit_D_Report.pdf`
+  (provisional).
   The priors are decided. In the prior check (`Check_Prior_D.py`, outputs in
   `Prior_Check_D_Results.txt` and `Plots_D/Prior_Plots_D/`), two bimanual
   statistics are marginally over the 5% limit (5.4% and 5.2%) and accepted; the
-  rest pass. Calibration is next.
+  rest pass. **Not done yet:** the calibration on simulated data
+  (`Calibration_D.py`) and the model recovery study (`Model_Recov_D.py`) are
+  running; the report's results are provisional until they are in.
 
 ## Reproducing
 

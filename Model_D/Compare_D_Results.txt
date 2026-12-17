@@ -1,0 +1,43 @@
+PSIS-LOO on the real data, best model first
+model  elpd_loo    se  p_loo  max Pareto k  k > 0.7
+    B  -3179.98 64.35 178.68          0.46        0
+    D  -3186.96 63.96 111.12          0.36        0
+    C  -3217.05 65.71 138.65          0.33        0
+    A  -3344.04 64.54  13.40          0.07        0
+
+elpd_loo(D) - elpd_loo(other); positive favors Model D
+comparison     trials  elpd_diff   dse     z
+     D - A all trials     157.07 18.40  8.54
+     D - A   left uni      18.23  8.58  2.12
+     D - A    left bi      42.38  8.48  5.00
+     D - A  right uni      60.93 11.07  5.51
+     D - A   right bi      35.53  8.37  4.24
+     D - B all trials      -6.98  9.96 -0.70
+     D - B   left uni      -4.96  4.97 -1.00
+     D - B    left bi     -11.23  6.72 -1.67
+     D - B  right uni       3.70  3.86  0.96
+     D - B   right bi       5.52  3.79  1.45
+     D - C all trials      30.08 10.03  3.00
+     D - C   left uni      10.73  2.65  4.05
+     D - C    left bi       0.16  6.29  0.03
+     D - C  right uni       6.43  3.99  1.61
+     D - C   right bi      12.75  6.17  2.07
+
+elpd_loo(D) - elpd_loo(B) summed over the trials at each stimulus amplitude (um)
+    left uni  left bi  right uni  right bi
+6       -0.1      0.8        0.1       0.1
+12      -0.0     -9.8        0.2       0.1
+18      -0.6     -0.2        1.4       0.3
+24       2.3      0.1        1.4       2.8
+32      -4.4     -0.8       -0.5       0.2
+38      -1.0     -1.0        1.4       1.5
+44      -1.8     -0.6       -0.4       0.5
+50       0.8      0.3        0.0       0.1
+
+Left bimanual trials at the 12 um stimulus: the sessions with the largest losses to Model B, and all the others
+session  distractor (um)  diff  high  trials
+  05-12               32 -3.98     5      10
+  05-19               32 -2.27     4      10
+  05-01               24 -1.08     3      10
+  05-30               32 -0.91     3      10
+other 38 sessions: diff -1.61, 6 high in 360 trials

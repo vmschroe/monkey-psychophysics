@@ -142,7 +142,8 @@ threshold of 0.15.
 Amplitude and time are confounded. Distractor amplitude climbs with session order
 (Spearman 0.90), and only the last 12 sessions alternate, between 24 and 32 um.
 So b2 and b3 are associations with amplitude and could partly reflect training,
-adaptation or novelty. The shift within a session is not affected, assuming the
+adaptation or novelty. Model D has no time term (DECIDED 2026-12-17); if one is added,
+it will be in a future model. The shift within a session is not affected, assuming the
 trial types were interleaved.
 
 b3 is an extrapolation to zero amplitude, because the weakest distractor is 6 um.
@@ -169,7 +170,7 @@ as summation predicts a shift in um, which would scale with the session's slope.
   - Thresholds: confirm the remaining drafts, especially JND 1-22 um, lapses 0.15 and
     11 um between-session PSE scatter.
   - Was the amplitude ramp deliberate, and had the monkey met the distractor before
-    these sessions? This decides whether a time term belongs in Model D.
+    these sessions? This matters for interpreting b2 and b3, not for the model's structure.
   - Is Weber's law a goal of this model or background?
   - Target position: is a spatial response bias plausible, given the "high" target
     appears at +-14 on the screen?

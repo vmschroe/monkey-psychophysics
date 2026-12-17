@@ -1,0 +1,41 @@
+Model D, one simulated dataset: seed 20261217, 12937 trials, 42 sessions
+4 chains x (1000 tune + 1000 draws), 2.3 min including compilation
+divergences 0, draws at tree depth 10: 0
+max r_hat 1.0058, min bulk ESS 829 (z_sig_b0[left]), min tail ESS 365 (z_sig_b0[left])
+E-BFMI by chain: [0.74 0.71 0.76 0.84]
+
+Recovery, hand level (95% HDIs; z = (posterior mean - true) / posterior sd; contraction = 1 - posterior var / prior var)
+     parameter  hand   true   mean    sd  hdi_lo  hdi_hi  in_hdi      z  contraction
+           mu0  left -0.167 -0.113 0.105  -0.329   0.094    True  0.514        0.989
+           mu0 right  0.030 -0.202 0.149  -0.503   0.078    True -1.558        0.978
+     mu1 (log)  left  1.311  1.287 0.049   1.194   1.386    True -0.490        0.990
+     mu1 (log) right  2.129  2.118 0.063   1.995   2.239    True -0.178        0.984
+          sig0  left  0.268  0.253 0.092   0.057   0.433    True -0.162        0.936
+          sig0 right  0.441  0.533 0.133   0.278   0.797    True  0.687        0.865
+    sig1 (log)  left  0.060  0.052 0.038   0.000   0.125    True -0.203        0.956
+    sig1 (log) right  0.268  0.278 0.050   0.173   0.371    True  0.213        0.922
+            b2  left -0.282 -0.124 0.118  -0.353   0.100    True  1.342        0.975
+            b2 right -0.866 -0.897 0.204  -1.284  -0.505    True -0.149        0.926
+            b3  left  1.268  1.091 0.226   0.659   1.537    True -0.781        0.977
+            b3 right -0.792 -0.700 0.339  -1.419  -0.107    True  0.273        0.949
+ shift at 6 um  left  1.152  1.041 0.191   0.650   1.392    True -0.585          NaN
+ shift at 6 um right -1.148 -1.068 0.274  -1.618  -0.571    True  0.292          NaN
+shift at 32 um  left  0.651  0.820 0.164   0.515   1.148    True  1.036          NaN
+shift at 32 um right -2.688 -2.662 0.253  -3.142  -2.172    True  0.102          NaN
+     gam_h uni  left  0.092  0.088 0.011   0.068   0.112    True -0.329          NaN
+     gam_h uni right  0.002  0.002 0.001   0.000   0.004    True  0.309          NaN
+      gam_h bi  left  0.018  0.016 0.008   0.001   0.032    True -0.188          NaN
+      gam_h bi right  0.012  0.013 0.003   0.007   0.018    True  0.118          NaN
+     gam_l uni  left  0.004  0.005 0.003   0.000   0.012    True  0.406          NaN
+     gam_l uni right  0.009  0.010 0.003   0.005   0.017    True  0.370          NaN
+      gam_l bi  left  0.026  0.025 0.006   0.014   0.037    True -0.043          NaN
+      gam_l bi right  0.003  0.006 0.003   0.001   0.011    True  0.945          NaN
+
+inside the 95% HDI: 24 of 24
+posterior correlation of b2 and b3: left -0.78, right -0.83
+
+Recovery, session level (84 values each: 2 hands x 42 sessions)
+  $\beta_0$                    in 95% HDI 97.6%, RMSE 0.309, mean error -0.079
+  $\beta_1$                    in 95% HDI 96.4%, RMSE 1.018, mean error +0.251
+  PSE, unimanual ($\mu m$)     in 95% HDI 97.6%, RMSE 0.719, mean error +0.130
+  PSE, bimanual ($\mu m$)      in 95% HDI 95.2%, RMSE 0.842, mean error -0.168
