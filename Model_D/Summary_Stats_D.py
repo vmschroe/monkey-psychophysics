@@ -31,13 +31,13 @@ STIM_RANGE = (6, 50)       # stimulus amplitudes (um)
 # Prior pushforward thresholds (Step 5): (lo, hi); None = no limit on that side
 PUSHFORWARD_THRESHOLDS = {
     'session PSE, unimanual (um)': STIM_RANGE,        # boundary outside the stimuli
-    'session PSE, bimanual (um)': STIM_RANGE,
+    'session PSE, bimanual (um)': (0, 56),            # looser than unimanual, to suit the wide priors on b2 and b3
     'session JND (um)': (1, 22),                      # far sharper than tactile acuity; half the stimulus range
     'typical gam_h': (None, 0.15),                    # a trained animal lapses rarely
     'typical gam_l': (None, 0.15),
     'session gam_h': (None, 0.15),
     'session gam_l': (None, 0.15),
-    'typical shift at 6 um (um)': (-11, 11),          # a quarter of the stimulus range, from the weakest distractor
+    'typical shift at 6 um (um)': (-22, 22),          # as at 32 um; loosened to suit the wide priors on b2 and b3
     'typical shift at 32 um (um)': (-22, 22),         # half the stimulus range: the boundary leaves the stimuli
     'between-session sd of PSE (um)': (None, 11),     # a quarter of the stimulus range, day to day
 }

@@ -57,8 +57,9 @@ and differ in how `eta` is built and how sessions are pooled.
   principled Bayesian workflow; no fit yet.
   **Not done yet:** the prior checks are a work in progress. The committed
   outputs of `Check_Prior_D.py` (`Prior_Check_D_Results.txt`,
-  `Plots_D/Prior_Plots_D/`) are from the 2026-11-17 version, and several
-  checks still come out "too wide", so the priors aren't final.
+  `Plots_D/Prior_Plots_D/`) are from 2026-12-17. The distractor priors are
+  decided, but three prior predictive checks still come out "too wide", so the
+  prior check hasn't passed.
 
 ## Reproducing
 

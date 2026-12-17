@@ -68,8 +68,8 @@ Slope
   sig1[j] ~ HalfNormal(0.3)                                  DECIDED
 
 Distractor shift
-  b3[j]   ~ Normal(0, 1.5)                                   PROPOSED (was mu3's prior; new parameter: wide)
-  b2[j]   ~ Normal(0, 0.75)                                  PROPOSED (was mu2's prior)
+  b3[j]   ~ Normal(0, 1.5)                                   DECIDED 2026-12-17 (new parameter: wide)
+  b2[j]   ~ Normal(0, 0.75)                                  DECIDED 2026-12-17
 
 New parameters err toward uninformative. b2 is set at half the width of b3 so
 that, at d = 2 (about 29 um), the prior favors neither the constant nor the
@@ -99,25 +99,32 @@ Both are on the x_stim scale. For um: PSE * 14.63 + 28, and JND * 14.63.
 
 7. PRIOR CHECK SCORES FOR THE CURRENT SET
 
-Share of the ensemble beyond each draft threshold. The target is 0.1% to 5%.
-These come from a quick simulation of one hand on the real session amplitudes,
-not from the PyMC model, and are to be rerun properly in Step 7. They predate the
-2026-11-17 change to per-hand b2 and b3: the two "session shift" rows no longer
-apply, since the session shift now equals the typical shift at that amplitude.
+Share of the ensemble beyond each threshold. The target is 0.1% to 5%. From
+Check_Prior_D.py, rerun 2026-12-17: 1000 draws of the PyMC model on the real trial
+design, without the real responses. Full output in Prior_Check_D_Results.txt.
 
-  Session PSE outside 6-50 um, unimanual        1.8%
-  Session PSE outside 0-56 um, bimanual         5.2%   marginally over the limit
-  Session JND outside 1-22 um                   1.2%
-  Between-session PSE sd above 11 um            5.2%   marginally over the limit
-  Typical shift beyond +-22 um at 6 um          1.5%
-  Typical shift beyond +-22 um at 32 um         4.7%
-  Session shift beyond +-22 um at 6 um          3.6%
-  Session shift beyond +-33 um at 32 um         3.3%
-  Overall accuracy outside 0.6-0.98             0.3%
+Prior pushforward
+  Session PSE outside 6-50 um, unimanual        1.9%
+  Session PSE outside 0-56 um, bimanual         3.7%
+  Session JND outside 1-22 um                   1.3%
+  Lapse rate above 0.15, gam_h / gam_l          2.9% / 2.6%
+  Typical shift beyond +-22 um at 6 um          1.2%
+  Typical shift beyond +-22 um at 32 um         4.6%
+  Between-session PSE sd above 11 um            5.7%   marginally over the limit
+
+Prior predictive
+  Overall accuracy outside 0.6-0.98             0.1%
+  Bi - uni in P(high), 24 and 32 um, beyond +-0.5   4.0%
+  Largest P(high) at 6 um above 0.3            12.6%   too wide
+  Smallest P(high) at 50 um below 0.7          12.1%   too wide
+  Between-session sd of P(high), 24 and 32 um,
+    above 0.25                                 18.5%   too wide
 
 The shift and bimanual PSE thresholds were loosened to suit the wide priors on the
-new parameters. The two results marginally over the limit are accepted, since the
-limits are approximate. The remaining thresholds are drafts, not yet confirmed, along with the lapse threshold of 0.15.
+new parameters. The between-session PSE sd, marginally over the limit, is accepted,
+since the limits are approximate. The three predictive statistics marked too wide
+are still open. The remaining thresholds are drafts, not yet confirmed, along with
+the lapse threshold of 0.15.
 
 
 8. KNOWN LIMITATIONS
@@ -156,6 +163,8 @@ as summation predicts a shift in um, which would scale with the session's slope.
   - Is Weber's law a goal of this model or background?
   - Target position: is a spatial response bias plausible, given the "high" target
     appears at +-14 on the screen?
+  - Three prior predictive statistics still too wide (Section 7): tighten a prior, or
+    revise the threshold?
   - Inferential goals (Step 1): confirm them, and any formal claim to calibrate.
   - Calibration budget: 100-200 prior-drawn fits, roughly 5-10 hours.
 
