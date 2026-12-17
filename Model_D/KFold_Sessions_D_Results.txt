@@ -1,0 +1,72 @@
+New-session prediction, Model D against Model B: 42 of 42 sessions scored, 10 folds, 1000 draws x 4 chains, 250 new sessions per draw
+                     score  Model B  Model D  D - B    se     z  sessions favoring D
+whole session (main score) -3236.56 -3233.56   3.00 11.52  0.26                   24
+            trial by trial -3352.75 -3363.27 -10.53 15.02 -0.70                   23
+
+Whole-session score by distractor amplitude (um)
+            size    sum  mean
+distractor                   
+6              8  10.31  1.29
+12             6   2.17  0.36
+16             2   1.06  0.53
+18             1   1.43  1.43
+20             1   0.39  0.39
+22             1  -0.48 -0.48
+24             7   6.07  0.87
+26             1  -1.96 -1.96
+28             1   0.42  0.42
+30             1   0.91  0.91
+32            13 -17.31 -1.33
+
+Every session, sorted by the difference
+session  distractor  trials  fold  D - B
+  05-12          32     309     0  -7.02
+  06-23          32     303     7  -4.32
+  05-19          32     317     2  -3.44
+  05-04          26     319     0  -1.96
+  06-14          32     319     0  -1.36
+  06-07          32     317     6  -1.17
+  05-30          32     320     9  -1.06
+  05-01          24     317     5  -0.90
+  04-11          12     320     9  -0.61
+  04-27          22     313     9  -0.48
+  04-12          12     317     1  -0.31
+  05-25          32     309     8  -0.31
+  06-20          32     319     1  -0.27
+  07-19          32     320     3  -0.16
+  04-24          16     312     5  -0.12
+  03-31           6     314     1  -0.05
+  05-18          32     319     1  -0.02
+  04-13          12     319     4  -0.02
+  04-06           6     320     2   0.38
+  04-26          20     318     2   0.39
+  05-09          28     318     6   0.42
+  07-31          32     255     5   0.44
+  04-07           6     275     8   0.47
+  04-18          12     319     7   0.55
+  05-26          24     320     4   0.64
+  05-17          32     253     4   0.65
+  05-02          24     320     9   0.67
+  07-12          32     320     6   0.72
+  04-05           6     316     0   0.88
+  05-10          30     300     7   0.91
+  04-14          12     325     6   0.98
+  07-11          24     319     2   1.04
+  04-03           6     266     5   1.12
+  04-21          16     316     0   1.18
+  07-24          24     319     3   1.33
+  04-25          18     320     3   1.43
+  05-03          24     312     8   1.45
+  04-19          12     318     8   1.58
+  05-31          24     318     6   1.84
+  04-04           6     319     4   2.21
+  03-30           6     311     3   2.50
+  04-10           6     177     7   2.80
+
+Checks
+largest Monte Carlo difference between two evaluations of one session's score: B 0.05, D 0.07
+largest gap to the model's own P(high) for the unseen sessions: B 0.007, D 0.005
+       divergences  r_hat      ess  minutes
+model                                      
+B                0  1.009  722.377   11.452
+D                0  1.010  389.077   12.578
