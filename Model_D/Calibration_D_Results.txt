@@ -1,0 +1,39 @@
+Model D calibration: 200 simulated datasets, settings {'draws': 2000, 'tune': 1000, 'target_accept': 0.95, 'chains': 4, 'seed': 20261218, 'model': 'e41deb91c8ce', 'pymc': '5.28.3'}
+minutes per fit: median 18.4, max 37.8
+fits with a sampling warning (divergences, tree depth 10, r_hat > 1.01, ESS < 400, E-BFMI < 0.3): 6
+ sim  divergences  max_depth  r_hat  ess_bulk  ess_tail      worst_tail  bfmi  minutes
+  17            0          0  1.010   598.762  1274.705  z_mu_b1[right] 0.692   14.391
+  85            0          0  1.004   648.365   266.938 z_sig_b0[right] 0.666   18.910
+ 130            0          0  1.009   393.020   914.628  z_mu_b0[right] 0.776   18.960
+ 153            2          0  1.002  1132.501  1582.528  z_sig_b0[left] 0.791   32.076
+ 173            0          0  1.014   638.127   670.517  z_sig_b1[left] 0.762   12.243
+ 175            0          0  1.006   698.120   318.963  z_sig_b0[left] 0.655   12.305
+
+Hand-level quantities (16 rank bins; about 1% of bins fall outside the band by chance)
+       quantity  in 95% HDI  mean z  sd z  max |z|  bins outside 99% band  median contraction
+       mu0 left       0.925   0.045 1.090    3.889                      0               0.981
+       mu1 left       0.920   0.024 1.053    3.003                      0               0.984
+      sig0 left       0.935   0.041 1.043    2.806                      0               0.912
+      sig1 left       0.965   0.091 0.992    3.934                      1               0.921
+        b2 left       0.930   0.070 1.068    3.068                      0               0.959
+        b3 left       0.940  -0.103 1.049    3.426                      0               0.972
+    shift6 left       0.930  -0.110 1.043    3.202                      0                 NaN
+   shift32 left       0.915  -0.026 1.089    2.972                      0                 NaN
+ gam_h uni left       0.945   0.044 0.930    2.641                      1                 NaN
+  gam_h bi left       0.935  -0.040 1.074    2.748                      0                 NaN
+ gam_l uni left       0.930   0.044 1.179    5.524                      0                 NaN
+  gam_l bi left       0.950  -0.025 0.964    2.927                      0                 NaN
+      mu0 right       0.960  -0.094 0.999    2.821                      0               0.983
+      mu1 right       0.930   0.216 1.046    2.989                      0               0.985
+     sig0 right       0.935   0.012 1.023    3.921                      1               0.914
+     sig1 right       0.910  -0.064 1.122    3.866                      0               0.925
+       b2 right       0.965  -0.090 1.002    2.548                      1               0.960
+       b3 right       0.980   0.058 0.982    2.921                      0               0.972
+   shift6 right       0.975   0.043 0.976    2.821                      0                 NaN
+  shift32 right       0.950  -0.074 0.957    2.919                      0                 NaN
+gam_h uni right       0.945  -0.052 0.923    2.584                      0                 NaN
+ gam_h bi right       0.950   0.099 0.954    3.172                      0                 NaN
+gam_l uni right       0.970   0.033 0.890    2.726                      1                 NaN
+ gam_l bi right       0.955   0.053 1.001    3.236                      0                 NaN
+
+Session PSEs inside their 95% HDI: uni 95.2%, bi 94.9%

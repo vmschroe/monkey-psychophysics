@@ -51,17 +51,18 @@ and differ in how `eta` is built and how sessions are pooled.
 - **Model C: hierarchical, distractor as covariate.** `eta = b0 + b1*x_stim +
   b2*x_dist` (`x_dist = 0` on unimanual trials); one fit per hand, partial pooling
   over sessions.
-- **Model D: in development** (see `Model_D/Model_D_Spec.txt`).
+- **Model D: hierarchical, distractor amplitude and presence** (see `Model_D/Model_D_Spec.txt`).
   `eta = b0[s,j] + b1[s,j]*x_stim + b2[j]*x_dist + b3[j]*x_bi`: session-level
   intercept and slope, distractor terms per hand. Developed under Betancourt's
-  principled Bayesian workflow. First real-data fit in `Fit_D_Report.pdf`
-  (provisional).
-  The priors are decided. In the prior check (`Check_Prior_D.py`, outputs in
-  `Prior_Check_D_Results.txt` and `Plots_D/Prior_Plots_D/`), two bimanual
-  statistics are marginally over the 5% limit (5.4% and 5.2%) and accepted; the
-  rest pass. **Not done yet:** the calibration on simulated data
-  (`Calibration_D.py`) and the model recovery study (`Model_Recov_D.py`) are
-  running; the report's results are provisional until they are in.
+  principled Bayesian workflow. Real-data fit, comparison with A, B and C, calibration
+  and model recovery in `Fit_D_Report.pdf`.
+  In the prior check (`Check_Prior_D.py`, outputs in `Prior_Check_D_Results.txt`
+  and `Plots_D/Prior_Plots_D/`), two bimanual statistics are marginally over the
+  5% limit (5.4% and 5.2%) and accepted; the rest pass. Calibration on 200
+  simulated datasets (`Calibration_D.py`) and model recovery (`Model_Recov_D.py`)
+  pass. Models B and D predict held-out sessions equally well
+  (`KFold_Sessions_D.py`); `Session_Curves_BD.py` plots both models' curves for
+  single sessions.
 
 ## Reproducing
 

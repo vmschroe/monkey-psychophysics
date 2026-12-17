@@ -11,7 +11,7 @@
 \newcommand{\invlogit}{\operatorname{logit}^{-1}}
 \newcommand{\code}[1]{\texttt{#1}}
 
-\graphicspath{{Plots_D/Fit_Plots_D/}{Plots_D/Compare_Plots_D/}}
+\graphicspath{{Plots_D/Fit_Plots_D/}{Plots_D/Compare_Plots_D/}{Plots_D/Calibration_Plots_D/}{Plots_D/Model_Recov_Plots_D/}}
 
 \title{Model D Fit to the Real Data}
 \author{Vera Schroeder}
@@ -41,22 +41,28 @@ as well as by its amplitude.
         3.5--4.2\%.
   \item \textbf{Model D fits better than Model C and about as well as Model B.} Its
         $\text{elpd}_\text{loo}$ is 30.1 (SE 10.0) above Model C's and 7.0 (SE 10.0)
-        below Model B's, with 111 effective parameters against Model B's 179. The places
-        where Model C misfit are now reproduced.
+        below Model B's, with 111 effective parameters against Model B's 179. Predicting
+        whole held-out sessions, Model D is 3.0 (SE 11.5) ahead of Model B: a tie. The
+        places where Model C misfit are now reproduced.
+  \item \textbf{Model D is calibrated, and LOO can tell it from the other models.} Fit to
+        200 datasets simulated from its prior, its 95\% intervals held the true value
+        91--98\% of the time. In the model recovery study, LOO picked the generating model
+        for all 10 datasets from Model B and all 10 from Model D.
   \item \textbf{One misfit is clear.} On unimanual trials the two hands' PSEs rise and
         fall together from session to session, and Model D treats the hands as
         independent.
 \end{itemize}
 
-\textbf{These results are provisional.} The calibration of Model D on simulated data,
-which is meant to come before the real-data fit, was still running when this report was
-written, as was the model recovery study (Section~\ref{sec:pending}). Distractor
-amplitude also rose with session order, so its effects cannot be fully separated from
-changes over time (Section~\ref{sec:limits}).
+The real-data fit was run before the calibration study had finished; the calibration
+has since passed (Section~\ref{sec:calib}), so the results stand. Distractor amplitude rose
+with session order, so its effects cannot be fully separated from changes over time
+(Section~\ref{sec:limits}).
 
 The numbers and figures come from \code{Main\_Analysis\_D.py} (fit),
-\code{Fit\_Plots\_D.py} (checks, estimates and figures) and \code{Compare\_D.py}
-(Section~\ref{sec:compare}). Intervals on parameters are 95\% highest density intervals
+\code{Fit\_Plots\_D.py} (checks, estimates and figures), \code{Compare\_D.py},
+\code{KFold\_Sessions\_D.py} and \code{Session\_Curves\_BD.py}
+(Section~\ref{sec:compare}), and \code{Calibration\_D.py} and \code{Model\_Recov\_D.py}
+(Section~\ref{sec:calib}). Intervals on parameters are 95\% highest density intervals
 (HDIs). PSE and JND are in micrometers of stimulus amplitude, as in the earlier reports.
 
 \section{Model and Fit}
@@ -316,21 +322,171 @@ weak stimulus on 5 and 4 of 10 trials; with 05-01 and 05-30 (3 of 10 each), four
 lapse rate for all sessions, so it cannot follow such days, while Model B's lapse rates vary
 by session.
 
-\section{Calibration and Model Recovery}
-\label{sec:pending}
+\subsection{Predicting new sessions}
+\label{sec:kfold}
 
-Two simulation studies were running when this report was written. Their results will be added
-here.
+PSIS-LOO leaves out one trial at a time, so it asks how well each model predicts a further
+trial from a session it has already seen. A second question is how well each model predicts
+a session it has never seen. \code{KFold\_Sessions\_D.py} answers it with 10-fold
+cross-validation over sessions: each fold leaves out about four whole sessions, both models
+are refit to the rest, and the left-out sessions are scored. A model can only predict a new
+session through its population distribution, so each left-out session is scored by its
+probability averaged over 250 new sessions drawn from that distribution, for each posterior
+draw.
+
+\begin{table}[H]
+\centering
+\caption{Leave-sessions-out log predictive density, summed over the 42 sessions. The
+whole-session score treats each session as one observation; the trial-by-trial score
+averages over new sessions trial by trial, as if every trial came from a different session.}
+\label{tab:kfold}
+\begin{tabular}{lccccc}
+\toprule
+score & Model B & Model D & D $-$ B (SE) & $z$ & sessions favoring D \\
+\midrule
+whole session (main) & $-3236.6$ & $-3233.6$ & $+3.0$ (11.5) & 0.26 & 24 of 42 \\
+trial by trial & $-3352.8$ & $-3363.3$ & $-10.5$ (15.0) & $-0.70$ & 23 of 42 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two models predict new sessions equally well (Table~\ref{tab:kfold}). The session-level
+differences (Figure~\ref{fig:kfold}) favor Model D at weak distractors, $+20.3$ over the 29
+sessions below 32 $\mu m$, and Model B at 32 $\mu m$, $-17.3$ over 13 sessions, most of it from
+05-12 ($-7.0$), 06-23 ($-4.3$) and 05-19 ($-3.4$). This split was looked for after the fact.
+All 20 refits had no divergences, $\hat R \le 1.010$ and bulk ESS $\ge 389$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{kfold_sessions.png}
+\caption{Leave-sessions-out score of each session, Model D minus Model B, against the
+session's distractor amplitude. Points are spread slightly sideways where sessions share an
+amplitude.}
+\label{fig:kfold}
+\end{figure}
+
+\paragraph{What Model D misses in session 05-12.} Figure~\ref{fig:curves0512} shows the
+session that most favors Model B. On left-hand bimanual trials the responses rise slowly:
+``high'' on 5 of 10 trials at 12 $\mu m$, but only 7 of 10 at 38 $\mu m$ and 7 of 9 at
+44 $\mu m$. Model B fits this with its own, shallower bimanual curve. Model D shares one slope
+between the conditions of a session, so its bimanual curve is too steep: it predicts 0.08 at
+12 $\mu m$ and 0.90 and 0.96 at 38 and 44 $\mu m$. Neither model reaches the point at
+12 $\mu m$. The responses in this session look like a less sensitive bimanual curve as much as
+like extra lapses; one session cannot tell the two apart. Each point is 8 to 11 trials, and
+the bands show uncertainty in the curve, not the scatter of the points around it.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{curves_BD_05-12.png}
+\caption{Session 05-12 (32 $\mu m$ distractor): fitted curves of Model B (left) and Model D
+(right) with 95\% HDIs, and observed proportions. Blue: unimanual; red: bimanual. Model B was
+refit for this figure (4 chains $\times$ 2000 draws, no divergences); its session estimates
+agree with its saved fit to within 0.024.}
+\label{fig:curves0512}
+\end{figure}
+
+\section{Calibration and Model Recovery}
+\label{sec:calib}
+
+\subsection{Calibration}
+
+\code{Calibration\_D.py} fit Model D to 200 datasets simulated from its prior on the real
+trial design (4 chains $\times$ 2000 draws, \code{target\_accept} 0.95). A calibrated model
+puts the true value in its 95\% interval about 95\% of the time, gives uniform ranks of the
+true value among the posterior draws, and gives z-scores of the posterior mean centered on 0
+with SD near 1.
 
 \begin{itemize}
-  \item \textbf{Calibration} (\code{Calibration\_D.py}): Model D is fit to 200 datasets
-        simulated from its own prior, to check that its posteriors are unbiased and have the
-        right width. If this fails, the model has to be revised and every result above redone.
-  \item \textbf{Model recovery} (\code{Model\_Recov\_D.py}): 10 datasets from each of Models
-        A, B, C and D, each fit with all four models, to check that LOO picks the model that
-        generated the data. This matters most for Models B and D, which the real data do
-        not separate.
+  \item \textbf{Coverage.} Over the 24 hand-level quantities (population parameters,
+        $\beta_2$, $\beta_3$, the typical shift at 6 and 32 $\mu m$, and the eight lapse
+        rates), the 95\% HDIs held the true value in 91.0--98.0\% of datasets. With 200
+        datasets, a spread this wide is expected by chance. Session PSEs were covered 95.2\%
+        (unimanual) and 94.9\% (bimanual) of the time.
+  \item \textbf{Ranks} (Figure~\ref{fig:sbc}). 5 of the 384 rank bins fall outside the 99\%
+        band, against about 4 expected by chance, with no slope, U or hump.
+  \item \textbf{Bias.} Mean z-scores lie between $-0.11$ and $+0.22$. The largest, for the
+        right hand's $\mu_1$, has $p \approx 0.08$ after allowing for 24 quantities and is a
+        fifth of a posterior SD. Two datasets have $|z| > 4$, both for the left hand's
+        unimanual lower lapse rate when it was very small and its posterior skewed.
+  \item \textbf{The data decide.} Median posterior contraction is 0.91--0.99 for the
+        population parameters, $\beta_2$ and $\beta_3$
+        (Figure~\ref{fig:zcontract}); the lowest are the session spreads $\sigma_0$ and
+        $\sigma_1$.
+  \item \textbf{Sampling.} 194 of 200 fits were clean. One had 2 divergences, three a low
+        ESS (267--393), and two $\hat R$ of 1.010 and 1.014.
 \end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{sbc_ranks.png}
+\caption{Ranks of the true value among the posterior draws, 200 simulated datasets. Gray:
+the 99\% band for each bin if the model is calibrated.}
+\label{fig:sbc}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{zscore_contraction.png}
+\caption{z-score of the posterior mean against posterior contraction, one point per
+simulated dataset.}
+\label{fig:zcontract}
+\end{figure}
+
+\subsection{Model recovery}
+
+\code{Model\_Recov\_D.py} simulated 10 datasets from each of Models A, B, C and D on the real
+trial design and fit all four models to each. The true values are the posterior means of each
+model's real-data fit, with session parameters drawn afresh, so the datasets resemble the
+real data. The model with the highest $\text{elpd}_\text{loo}$ is selected.
+
+\begin{table}[H]
+\centering
+\caption{Model selected by PSIS-LOO, by the model that generated the data (10 datasets
+each).}
+\label{tab:recov}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{4}{c}{selected} \\
+generating model & A & B & C & D \\
+\midrule
+A & 7 & 0 & 0 & 3 \\
+B & 0 & 10 & 0 & 0 \\
+C & 0 & 0 & 8 & 2 \\
+D & 0 & 0 & 0 & 10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Models B and D are always recovered (Table~\ref{tab:recov}). The five errors all choose
+Model D, by at most 2.9 points over A and 2.4 over C, well within the standard error ($|z|
+\le 0.74$). Model D can come close to either simpler model, so for their data the two fit
+about equally well.
+Model C's fits were the least reliable, with divergences in 14 of 40 fits and one fit with
+$\hat R = 1.063$; they were run at the default \code{target\_accept} of 0.8.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{elpd_diff_by_replicate.png}
+\caption{$\text{elpd}_\text{loo}$ of Model D minus that of Models A (top), B (middle) and
+C (bottom), $\pm 2$ SE, for each simulated dataset, by the generating model (columns).}
+\label{fig:recov}
+\end{figure}
+
+\paragraph{Where do the real data fall?} The simulated differences give a reference for the
+real ones (Figure~\ref{fig:recov}, Table~\ref{tab:loo}):
+\begin{itemize}
+  \item \textbf{D $-$ C}: $+30.1$ in the real data, against $+33$ to $+60$ when Model D
+        generated the data and $-9$ to $+2$ when Model C did. The real data look like
+        Model D's in this respect.
+  \item \textbf{D $-$ B}: $-7.0$ in the real data, against $-150$ to $-62$ when Model B
+        generated the data and $+29$ to $+37$ when Model D did. The real data fit neither:
+        if Model D were true, Model B's extra freedom would cost it about 34 points, but in
+        the real data it gains 7. So the sessions vary in a way Model D does not allow,
+        though by far less than Model B allows.
+\end{itemize}
+Sessions such as 05-12 (Section~\ref{sec:kfold}) suggest where this variation lies: in the
+bimanual curves, which in some sessions are shallower or have more lapses than Model D
+permits.
 
 \section{Limitations}
 \label{sec:limits}
@@ -353,8 +509,11 @@ here.
   \item A distractor on the other hand makes stimuli feel stronger, by about 1 to 7 $\mu m$
         depending on its amplitude and the hand, and makes occasional ``high'' responses to
         very weak stimuli more common.
-  \item Two features of the data remain for a later model: day-to-day changes shared by both
-        hands, and sessions with unusually many lapses.
+  \item Models B and D predict new sessions equally well. Model D is the one to interpret,
+        since it is simpler and describes how the shift depends on the distractor.
+  \item Two features of the data remain for a later model: day-to-day changes shared by
+        both hands, and bimanual curves that in some sessions have more lapses or are
+        shallower than Model D allows.
 \end{itemize}
 
 \appendix
