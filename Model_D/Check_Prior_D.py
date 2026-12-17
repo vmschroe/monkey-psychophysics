@@ -35,7 +35,7 @@ try:
 except NameError:  # __file__ isn't set when cells are run interactively
     MODEL_DIR = Path.cwd()
 sys.path.insert(0, str(MODEL_DIR))
-from Summary_Stats_D import (PUSHFORWARD_THRESHOLDS, PREDICTIVE_THRESHOLDS, prepare, summary_stats)
+from Summary_Stats_D import (PUSHFORWARD_THRESHOLDS, PREDICTIVE_THRESHOLDS, PER_CURVE, prepare, summary_stats)
 
 PLOT_DIR = MODEL_DIR / "Plots_D" / "Prior_Plots_D"
 PLOT_DIR.mkdir(parents=True, exist_ok=True)
@@ -119,8 +119,9 @@ report(table_push.to_string(index=False))
 prep = prepare(design)
 stats = pd.DataFrame([summary_stats(y, prep) for y in y_sim])
 
+predictive = {k: stats[PER_CURVE.get(k, [k])].to_numpy().ravel() for k in PREDICTIVE_THRESHOLDS}
 report("\nPrior predictive checks")
-table_pred = pd.DataFrame([tail_row(k, stats[k].to_numpy(), v) for k, v in PREDICTIVE_THRESHOLDS.items()])
+table_pred = pd.DataFrame([tail_row(k, predictive[k], v) for k, v in PREDICTIVE_THRESHOLDS.items()])
 report(table_pred.to_string(index=False))
 
 report("\nStatistics without thresholds, for the retrodictive checks: 5%, 50%, 95% of the ensemble")
@@ -192,13 +193,17 @@ fig.suptitle('Model D prior predictive curves (ribbons: 80, 60, 40, 20% interval
 fig.savefig(PLOT_DIR / "prior_predictive_curves.png", dpi=200, bbox_inches='tight')
 plt.show()
 
-fig, axes = plt.subplots(1, 5, figsize=(16, 3.4), constrained_layout=True)
-stat_panels = [('accuracy', 'accuracy', (0.4, 1)), ('p_high_6um', 'largest P(high) at 6 $\\mu m$', (0, 1)),
-               ('p_high_50um', 'smallest P(high) at 50 $\\mu m$', (0, 1)),
+fig, axes = plt.subplots(2, 4, figsize=(15, 6), constrained_layout=True)
+stat_panels = [('accuracy', 'accuracy', (0.4, 1)), ('p_high_6um_uni', 'P(high) at 6 $\\mu m$, unimanual', (0, 1)),
+               ('p_high_6um_bi', 'P(high) at 6 $\\mu m$, bimanual', (0, 1)),
+               ('sess_sd_mid', 'between-session sd of P(high)', (0, 0.5)),
                ('mid_diff_bi_uni', 'bi − uni in P(high), 24 and 32 $\\mu m$', (-1, 1)),
-               ('sess_sd_mid', 'between-session sd of P(high)', (0, 0.5))]
-for ax, (name, title, clip) in zip(axes, stat_panels):
-    hist_panel(ax, stats[name].to_numpy(), PREDICTIVE_THRESHOLDS[name], title, clip)
+               ('p_high_50um_uni', 'P(high) at 50 $\\mu m$, unimanual', (0, 1)),
+               ('p_high_50um_bi', 'P(high) at 50 $\\mu m$, bimanual', (0, 1))]
+axes[1, 3].axis('off')
+for ax, (name, title, clip) in zip(axes.ravel(), stat_panels):
+    hist_panel(ax, predictive[name], PREDICTIVE_THRESHOLDS[name], title, clip)
+    ax.locator_params(axis='x', nbins=5)
 fig.suptitle('Model D prior predictive statistics (dashed: thresholds)', fontsize=13)
 fig.savefig(PLOT_DIR / "prior_predictive_stats.png", dpi=200, bbox_inches='tight')
 plt.show()

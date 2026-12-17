@@ -45,11 +45,18 @@ PUSHFORWARD_THRESHOLDS = {
 # Prior predictive thresholds (Step 3)
 PREDICTIVE_THRESHOLDS = {
     'accuracy': (0.6, 0.98),          # near chance, or better than the hard stimuli allow
-    'p_high_6um': (None, 0.3),        # "high" on the weakest stimulus, any hand and condition
-    'p_high_50um': (0.7, None),       # "high" on the strongest stimulus
+    'p_high_6um_uni': (None, 0.3),    # "high" on the weakest stimulus
+    'p_high_6um_bi': (None, 0.3),
+    'p_high_50um_uni': (0.7, None),   # "high" on the strongest stimulus
+    'p_high_50um_bi': (0.7, None),
     'mid_diff_bi_uni': (-0.5, 0.5),   # bi - uni in P(high) at the stimuli next to the boundary
     'sess_sd_mid': (None, 0.25),      # between-session sd of P(high) next to the boundary
 }
+
+# The two ends are scored per curve: the share of all curves (both hands, every draw) beyond
+# the threshold. The other statistics are one number per dataset.
+PER_CURVE = {f'p_high_{stim}um_{cond}': [f'p_high_{hand}_{cond}_{stim}' for hand in ['left', 'right']]
+             for stim in STIM_RANGE for cond in ['uni', 'bi']}
 
 
 def prepare(design):
@@ -103,10 +110,8 @@ def summary_stats(y, prep):
             stats[f'sess_sd_mid_{hand}_{cond}'] = p_mid.std(ddof=1)
         stats[f'mid_diff_{hand}'] = stats[f'mid_{hand}_bi'] - stats[f'mid_{hand}_uni']
     cells = [f'{hand}_{cond}' for hand in ['left', 'right'] for cond in ['uni', 'bi']]
-    stats['p_high_6um'] = max(stats[f'p_high_{c}_6'] for c in cells)      # worst cell, as for the thresholds
-    stats['p_high_50um'] = min(stats[f'p_high_{c}_50'] for c in cells)
     stats['mid_diff_bi_uni'] = max((stats[f'mid_diff_{h}'] for h in ['left', 'right']), key=abs)
-    stats['sess_sd_mid'] = max(stats[f'sess_sd_mid_{c}'] for c in cells)
+    stats['sess_sd_mid'] = max(stats[f'sess_sd_mid_{c}'] for c in cells)      # worst curve
 
     # model-free PSE shift against distractor amplitude: the presence term is the intercept
     pse = spearman_karber(p_cell, stims.astype(float))    # (hand, cond, sess)

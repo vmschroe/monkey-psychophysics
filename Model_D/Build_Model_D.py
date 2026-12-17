@@ -45,7 +45,7 @@ with pm.Model(coords=coords) as model_D:
     #Beta vector (mu_betas and sig_betas of b1 are on the log scale)
     #   Beta_0 ~N[mu_0,sig_0]
     #       mu_0 ~ N[ mu = 0 , sigma = 1 ]   (x = 0 is amplitude 28, the category boundary)
-    #       sig_0 ~ HalfNormal[sig=1]
+    #       sig_0 ~ HalfNormal[sig=0.6]   (PSE scatter of up to ~5 um between sessions at a slope of 4)
     #   log(Beta_1) ~N[mu_1,sig_1]   (lognormal, so slopes stay positive)
     #       mu_1 ~ N[ mu = log(4) , sigma = 0.5 ]   (typical slope: median 4, 95% in [1.5, 10.7])
     #       sig_1 ~ HalfNormal[sig=0.3]
@@ -62,7 +62,7 @@ with pm.Model(coords=coords) as model_D:
     mu_betas = pm.Deterministic('mu_betas', pm.math.stack([ 1 * z_mu_b0 , np.log(4) + 0.5 * z_mu_b1 ], axis=0), dims = ("betas", "groups"))
     z_sig_b0 = pm.HalfNormal('z_sig_b0', sigma = 1, dims = ('groups',))
     z_sig_b1 = pm.HalfNormal('z_sig_b1', sigma = 1, dims = ('groups',))
-    sig_betas = pm.Deterministic('sig_betas', pm.math.stack([ 1 * z_sig_b0 , 0.3 * z_sig_b1 ], axis=0), dims = ("betas", "groups"))
+    sig_betas = pm.Deterministic('sig_betas', pm.math.stack([ 0.6 * z_sig_b0 , 0.3 * z_sig_b1 ], axis=0), dims = ("betas", "groups"))
     z_betas = pm.Normal('z_betas', mu = 0, sigma = 1, dims = ("betas", "groups", 'sessions'))
     betas_latent = sig_betas[..., None] * z_betas + mu_betas[..., None]
     beta_vec = pm.Deterministic("beta_vec", pm.math.stack([ betas_latent[0] , pm.math.exp(betas_latent[1]) ], axis=0), dims=("betas", "groups", "sessions"),)
